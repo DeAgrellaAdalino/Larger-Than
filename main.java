@@ -13,9 +13,17 @@ public static void main(String[] args) {
 	// a number of the task master. They had 20 questions.
 	// This program will guess the user's number.
 	//
-	// The user must write their number down on a piece
-	// of paper. It must be a number. The program will use
-	// a sort of binary search to find the number.
+	// How it works:
+	// The user must choose any *positive* integer number, and answer either 'y' or 'n'
+	// until the code finds the answer.
+	//
+	// Explination:
+	// Takes the two known numbers: Highest & Lowest, finds the mid point, floors it
+	// then asks if higher or lower. If higher, then Lower = current higher. If Lower
+	// then Higher = current lower. 
+	// It does this until it gets to a point where it asks if your number (lets say 34)
+	// is higher than 34, answer either y/n and it will then ask a following question if
+	// 34 is your number.
 
 	System.out.println("Hello World!");
 	findStart();
@@ -41,7 +49,7 @@ private static void findStart() {
 				break;
 			case 'N':
 				if (counter < 1){
-					guessNumber();
+					isHigher = guessNumber();
 				}
 				isHigher = true;
 				break;
@@ -83,8 +91,7 @@ private static void findNumber(){
 
 private static boolean guessNumber(){
 	char input;
-	boolean thing;
-
+	
 	GUESS = (int) Math.floor((HIGHEST + LOWEST)/2);
 	System.out.println("Is your number: " + GUESS +"? (y/n)");
 	input = USERIN.nextLine().trim().toUpperCase().charAt(0);
